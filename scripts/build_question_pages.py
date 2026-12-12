@@ -112,6 +112,7 @@ def head(title, description, canonical, og_type='article'):
     <meta property="og:image" content="{SITE}og-daily.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Out of every 100 people, how many use the internet? A guess bar set to 55.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{SITE}og-daily.png">
     <meta name="twitter:title" content="{e(title)}">
