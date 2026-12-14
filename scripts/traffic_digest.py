@@ -219,6 +219,15 @@ def classify(visitors: dict[str, list[dict]], min_cluster: int) -> dict[str, tup
         ).total_seconds()
         interactive = {"$autocapture", "$pageleave", "survey shown", "survey dismissed",
                        "survey sent"} & names
+        # Headless crawlers fire $pageleave too: one tore through 10 pages in
+        # 4s with no $pageview at all (Dec 14), a datacenter probe did
+        # view+leave in 0.2s (Nov 23). Neither is a human leaving a page.
+        all_pages = {e["properties"].get("$pathname") for e in evs} - {None}
+        if len(all_pages) >= 3 and span < 10:
+            result[vid] = ("bot", f"{len(all_pages)} pages in {span:.0f}s, faster than a human")
+            continue
+        if "$pageview" not in names or span < 1:
+            interactive.discard("$pageleave")
         if len(pages) >= 2:
             result[vid] = ("real", f"{len(pages)} pages viewed")
         elif interactive:
