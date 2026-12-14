@@ -79,7 +79,7 @@ a.related-card:hover h3 { text-decoration: underline; text-underline-offset: 3px
 /* ---------------------------------------------------------------- sources */
 
 .source-item { padding: 12px 0; border-bottom: 1px solid var(--rule); }
-.source-item h4 { font-size: 0.95rem; font-weight: 600; }
+.source-item h3 { font-size: 0.95rem; font-weight: 600; }
 .source-item p { margin-top: 2px; font-size: 0.92rem; }
 .source-item a { text-underline-offset: 2px; overflow-wrap: anywhere; }
 .source-note { color: var(--muted); }

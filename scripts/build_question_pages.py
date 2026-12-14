@@ -121,7 +121,7 @@ def head(title, description, canonical, og_type='article'):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../home.css?v=2.9">
+    <link rel="stylesheet" href="../home.css?v=3.0">
     <link rel="stylesheet" href="q.css?v=1">
 </head>'''
 
@@ -152,6 +152,7 @@ def question_page(q, series, others):
     }
     return f'''{head(title, desc, url)}
 <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
     <div class="page q-page">
         <header class="q-head">
             <p class="wordmark"><a href="../">{BRAND}</a> · <a href="./">Questions</a> · {e(TOPICS.get(q['topic'], q['topic']))}</p>
@@ -224,6 +225,7 @@ def index_page(questions):
     body = '\n'.join(sections)
     return f'''{head(title, desc, url, 'website')}
 <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
     <div class="page q-page">
         <header class="q-head">
             <p class="wordmark"><a href="../">{BRAND}</a> · Questions</p>
@@ -231,9 +233,11 @@ def index_page(questions):
             <p class="q-ask">{len(questions)} questions about everyone alive, each answered with the latest world figure. Guess before you look.</p>
         </header>
 
+        <main id="mainContent">
         {PLAY}
 
 {body}
+        </main>
     </div>
 </body>
 </html>

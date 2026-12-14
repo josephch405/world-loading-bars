@@ -34,8 +34,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../home.css?v=2.9">
-    <link rel="stylesheet" href="detail-style.css?v=2.0">
+    <link rel="stylesheet" href="../home.css?v=3.0">
+    <link rel="stylesheet" href="detail-style.css?v=2.1">
 </head>
 <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -68,7 +68,7 @@
                 <h2>Interactive Type I Civilization Simulator</h2>
                 <div class="insight-card simulator-card">
                     <h3>Adjust Annual Energy Growth Rate: <span id="growthRateLabel">2.5%</span> / year</h3>
-                    <input type="range" id="growthSlider" min="1.0" max="8.0" step="0.5" value="2.5" class="simulator-slider">
+                    <input type="range" id="growthSlider" aria-label="Annual energy growth rate, percent per year" min="1.0" max="8.0" step="0.5" value="2.5" class="simulator-slider">
                     
                     <div class="simulator-results">
                         <div class="sim-result-box">
@@ -162,11 +162,11 @@
                 <h2>Sources & Citations</h2>
                 <div class="sources-list">
                     <div class="source-item">
-                        <h4>Original Paper</h4>
+                        <h3>Original Paper</h3>
                         <p><a href="https://articles.adsabs.harvard.edu/pdf/1964SvA.....8..217K" target="_blank" rel="noopener">Kardashev, N. (1964) "Transmission of Information by Extraterrestrial Civilizations"</a></p>
                     </div>
                     <div class="source-item">
-                        <h4>International Energy Agency</h4>
+                        <h3>International Energy Agency</h3>
                         <p><a href="https://www.iea.org/reports/world-energy-outlook-2024" target="_blank" rel="noopener">IEA - World Energy Outlook 2024</a></p>
                     </div>
                 </div>
