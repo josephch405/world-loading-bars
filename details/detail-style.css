@@ -34,7 +34,9 @@
 
 /* ---------------------------------------------------------------- chart */
 
-.chart-container { position: relative; }
+/* Reserve the chart's final box (Chart.js default 2:1, capped at 380px)
+   so the canvas doesn't push the page down when it initializes. */
+.chart-container { position: relative; aspect-ratio: 2 / 1; max-height: 380px; }
 .chart-container canvas { max-height: 380px; }
 
 /* ---------------------------------------------------------------- timeline */
