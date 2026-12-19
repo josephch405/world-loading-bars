@@ -21,7 +21,8 @@ POSTHOG_PROJECT_ID or --project. The query API host defaults to
 https://app.posthog.com; override with POSTHOG_HOST.
 
 Heuristics (documented, reproducible; see classify() for the exact rules):
-  * bot      -- raw user agent matches a bot/headless pattern.
+  * bot      -- raw user agent matches a bot/headless pattern, or the screen
+                is 800x600 (headless Chrome's default viewport).
   * test     -- a fingerprint cluster: >= min-cluster distinct_ids sharing the
                 same (UA, browser, version, OS, device, screen size), each
                 with <= 3 events in the window (the classic "fresh headless
@@ -172,11 +173,17 @@ def classify(visitors: dict[str, list[dict]], min_cluster: int) -> dict[str, tup
     """Return {distinct_id: (class, reason)} for class in bot/test/real/uncertain."""
     result: dict[str, tuple[str, str]] = {}
 
-    # 1. Bot UAs first.
+    # 1. Bot UAs first. An 800x600 screen is headless Chrome's default
+    # viewport: every such id since Sep (41 of them, across Linux, Windows,
+    # Android, even "iOS") was automated, and one (Nov 13, X11, 3s) passed
+    # as real on the $pageleave rule.
     for vid, evs in visitors.items():
-        ua = evs[0]["properties"].get("$raw_user_agent", "") or ""
+        props = evs[0]["properties"]
+        ua = props.get("$raw_user_agent", "") or ""
         if BOT_UA_RE.search(ua):
             result[vid] = ("bot", "bot/headless UA pattern")
+        elif (props.get("$screen_width"), props.get("$screen_height")) == (800, 600):
+            result[vid] = ("bot", "800x600 headless default viewport")
 
     # 2. Test-burst clusters: same fingerprint across many ids. The cluster
     # rule runs before the human-like rules because one automated run that
@@ -383,7 +390,8 @@ def main() -> int:
         "",
         "Visitors are grouped by `distinct_id`; each visitor is fingerprinted "
         "on raw user agent + browser/version + OS + device type + screen size. "
-        "A UA matching a bot/headless pattern is dropped as `bot`. When >= "
+        "A UA matching a bot/headless pattern, or an 800x600 screen (headless "
+        "Chrome's default viewport), is dropped as `bot`. When >= "
         f"`--min-cluster` (={args.min_cluster}) ids share one fingerprint and "
         ">= 75% of them have <= 3 events, the whole cluster is treated as one "
         "automated run (`test`) -- the cluster rule runs before the "
