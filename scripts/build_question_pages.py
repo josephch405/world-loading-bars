@@ -118,9 +118,7 @@ def head(title, description, canonical, og_type='article'):
     <meta name="twitter:title" content="{e(title)}">
     <meta name="twitter:description" content="{e(description)}">
 {POSTHOG}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../fonts.css?v=1">
     <link rel="stylesheet" href="../home.css?v=3.0">
     <link rel="stylesheet" href="q.css?v=1">
 </head>'''
