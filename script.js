@@ -126,6 +126,17 @@ document.addEventListener('DOMContentLoaded', () => {
     modalClose?.addEventListener('click', closeShareModal);
     shareModal?.addEventListener('click', (e) => { if (e.target === shareModal) closeShareModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeShareModal(); });
+    // aria-modal="true" promises focus stays in the dialog; trap Tab inside it.
+    shareModal?.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusable = Array.from(shareModal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     document.getElementById('copyQuoteBtn')?.addEventListener('click', () => {
         navigator.clipboard.writeText(modalStatQuote.textContent);
@@ -152,8 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Filters and search
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             applyFilters(btn.dataset.filter, searchInput ? searchInput.value : '');
             track('filter', { filter: btn.dataset.filter });
         });

@@ -30,6 +30,7 @@
         });
 
         var opts = cfg.options = cfg.options || {};
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) opts.animation = false;
         var plugins = opts.plugins = opts.plugins || {};
         plugins.legend = Object.assign(plugins.legend || {}, { display: false });
         plugins.tooltip = Object.assign(plugins.tooltip || {}, {

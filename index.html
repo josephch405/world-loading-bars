@@ -45,7 +45,7 @@
     </script>
     
     <link rel="stylesheet" href="fonts.css?v=1">
-    <link rel="stylesheet" href="home.css?v=3.0">
+    <link rel="stylesheet" href="home.css?v=3.1">
 </head>
 <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -75,12 +75,12 @@
 
         <nav class="controls-bar" aria-label="Filter metrics">
             <div class="filter-pills">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="frontier">Frontier</button>
-                <button class="filter-btn" data-filter="tech">Technology</button>
-                <button class="filter-btn" data-filter="energy">Climate &amp; nature</button>
-                <button class="filter-btn" data-filter="humanity">People</button>
-                <button class="filter-btn" data-filter="completed">Finished</button>
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" data-filter="frontier" aria-pressed="false">Frontier</button>
+                <button class="filter-btn" data-filter="tech" aria-pressed="false">Technology</button>
+                <button class="filter-btn" data-filter="energy" aria-pressed="false">Climate &amp; nature</button>
+                <button class="filter-btn" data-filter="humanity" aria-pressed="false">People</button>
+                <button class="filter-btn" data-filter="completed" aria-pressed="false">Finished</button>
             </div>
             <div class="controls-right">
                 <label class="sr-only" for="searchInput">Search metrics</label>
@@ -454,7 +454,7 @@
 
     <div id="toastNotification" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="script.js?v=2.5"></script>
+    <script src="script.js?v=2.6"></script>
     <script src="daily.js?v=5"></script>
 </body>
 </html>
