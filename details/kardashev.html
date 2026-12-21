@@ -236,8 +236,8 @@
             growthRateLabel.textContent = growthSlider.value + '%';
 
             const n = Math.log(P_type1 / P_current) / Math.log(1 + r);
-            const targetYear = Math.round(2026 + n);
-            const yearsLeft = Math.round(n);
+            const targetYear = Math.round(2026 + n); // P_current is the 2026 baseline
+            const yearsLeft = targetYear - new Date().getFullYear();
 
             projectedYear.textContent = targetYear + ' AD';
             yearsRemaining.textContent = yearsLeft + ' years';
