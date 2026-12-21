@@ -110,6 +110,7 @@ def head(title, description, canonical, og_type='article'):
     <meta property="og:url" content="{canonical}">
     <meta property="og:type" content="{og_type}">
     <meta property="og:image" content="{SITE}og-daily.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Out of every 100 people, how many use the internet? A guess bar set to 55.">
