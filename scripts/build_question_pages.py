@@ -194,7 +194,7 @@ def question_page(q, series, others):
         </section>
     </div>
     <script type="application/ld+json">{json.dumps(ld)}</script>
-    <script src="q.js?v=1"></script>
+    <script defer src="q.js?v=1"></script>
 </body>
 </html>
 '''

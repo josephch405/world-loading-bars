@@ -144,9 +144,11 @@
         </footer>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-    <script src="detail-chart.js?v=2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+    <script defer src="detail-chart.js?v=2"></script>
     <script>
+        // Deferred chart.js + detail-chart.js run before DOMContentLoaded, in order.
+        document.addEventListener('DOMContentLoaded', () => {
         const ctx = document.getElementById('povertyChart');
         new Chart(ctx, {
             type: 'line',
@@ -200,6 +202,7 @@
                     }
                 }
             }
+        });
         });
     </script>
 </body>

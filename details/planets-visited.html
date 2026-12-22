@@ -138,9 +138,11 @@
         </footer>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-    <script src="detail-chart.js?v=2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+    <script defer src="detail-chart.js?v=2"></script>
     <script>
+        // Deferred chart.js + detail-chart.js run before DOMContentLoaded, in order.
+        document.addEventListener('DOMContentLoaded', () => {
         // Cumulative count of the 8 major planets reached, taken from the timeline
         // below. Earth is counted first as the home planet; every later point is
         // that year's first successful flyby/orbit listed in the timeline,
@@ -200,6 +202,7 @@
                     }
                 }
             }
+        });
         });
     </script>
 </body>
