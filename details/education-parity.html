@@ -31,7 +31,6 @@
             posthog.init(POSTHOG_TOKEN, { api_host: 'https://us.i.posthog.com', defaults: '2026-05-30' });
         }
     </script>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="stylesheet" href="../fonts.css?v=1">
     <link rel="stylesheet" href="../home.css?v=3.1">
     <link rel="stylesheet" href="detail-style.css?v=2.2">
@@ -149,12 +148,11 @@
         </footer>
     </div>
 
-    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-    <script defer src="detail-chart.js?v=2"></script>
+    <script defer src="detail-chart.js?v=3"></script>
     <script>
-        // Deferred chart.js + detail-chart.js run before DOMContentLoaded, in order.
+        // Deferred detail-chart.js runs before DOMContentLoaded.
         document.addEventListener('DOMContentLoaded', () => {
-        // Chart.js configuration for education parity
+        // Chart configuration for education parity
         const ctx = document.getElementById('educationParityChart');
         new Chart(ctx, {
             type: 'line',
