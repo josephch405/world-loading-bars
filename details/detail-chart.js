@@ -81,10 +81,13 @@
             this.canvas.style.touchAction = 'pan-y';
 
             var self = this;
-            this.canvas.addEventListener('pointermove', function (e) {
+            var onPointer = function (e) {
                 var r = self.canvas.getBoundingClientRect();
                 self.setHover(self.nearest(e.clientX - r.left));
-            });
+            };
+            this.canvas.addEventListener('pointermove', onPointer);
+            // Tap (touch) fires pointerdown without a preceding move.
+            this.canvas.addEventListener('pointerdown', onPointer);
             this.canvas.addEventListener('pointerleave', function () { self.setHover(-1); });
             if (window.ResizeObserver) {
                 new window.ResizeObserver(function () { self.draw(); }).observe(this.canvas.parentElement || this.canvas);
