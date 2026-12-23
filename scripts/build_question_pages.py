@@ -120,7 +120,7 @@ def head(title, description, canonical, og_type='article'):
     <meta name="twitter:description" content="{e(description)}">
 {POSTHOG}
     <link rel="stylesheet" href="../fonts.css?v=1">
-    <link rel="stylesheet" href="../home.css?v=3.0">
+    <link rel="stylesheet" href="../home.css?v=3.1">
     <link rel="stylesheet" href="q.css?v=1">
 </head>'''
 
@@ -131,13 +131,37 @@ PLAY = '''<section class="q-play">
         </section>'''
 
 
-def question_page(q, series, others):
+def related_questions(q, questions):
+    """Six related questions: same topic first, rotated by position.
+
+    Sorting same-topic-first by title (the old rule) gave every page in a
+    topic the same alphabetically-first neighbours, so late-alphabet pages
+    got no related inbound links at all. Rotating through the topic in
+    file order spreads inbound links evenly; small topics fill from the
+    questions that follow in the full list, also rotated.
+    """
+    same = [o for o in questions if o['topic'] == q['topic']]
+    i = same.index(q)
+    related = [same[(i + k) % len(same)] for k in range(1, len(same))]
+    if len(related) < 6:
+        j = questions.index(q)
+        for k in range(1, len(questions)):
+            o = questions[(j + k) % len(questions)]
+            if o not in related:
+                related.append(o)
+            if len(related) >= 6:
+                break
+    return related[:6]
+
+
+def question_page(q, series, questions):
+    others = [o for o in questions if o['id'] != q['id']]
     url = f'{SITE}q/{q["slug"]}.html'
     sentence = answer_sentence(q)
     note = trend_note(series, q)
     desc = f'{sentence} {note} ({q["source"]}, {q["year"]}.) Guess first, then see how you did.'.replace('  ', ' ')
     title = f'{q["title"]} ({fmt(q["answer"])}% in {q["year"]}) · {BRAND}'
-    related = sorted(others, key=lambda o: (o['topic'] != q['topic'], o['title']))[:6]
+    related = related_questions(q, questions)
     related_html = '\n'.join(
         f'                <li><a href="{o["slug"]}.html">{e(o["title"])}</a></li>' for o in related)
     ld = {
@@ -227,7 +251,7 @@ def index_page(questions):
     <a class="skip-link" href="#mainContent">Skip to main content</a>
     <div class="page q-page">
         <header class="q-head">
-            <p class="wordmark"><a href="../">{BRAND}</a> · Questions</p>
+            <p class="wordmark"><a href="../">{BRAND}</a> · Questions · <a href="../you/">Which of the 100 are you?</a></p>
             <h1 class="q-title">The world in 100</h1>
             <p class="q-ask">{len(questions)} questions about everyone alive, each answered with the latest world figure. Guess before you look.</p>
         </header>
@@ -276,9 +300,8 @@ def main():
     for q in questions:
         name = f'{q["slug"]}.html'
         keep.add(name)
-        others = [o for o in questions if o['id'] != q['id']]
         with open(os.path.join(out, name), 'w', encoding='utf-8') as f:
-            f.write(question_page(q, trends.get(q['id'], []), others))
+            f.write(question_page(q, trends.get(q['id'], []), questions))
     for stale in os.listdir(out):
         if stale.endswith('.html') and stale not in keep:
             os.remove(os.path.join(out, stale))
