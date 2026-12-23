@@ -108,6 +108,7 @@ def head(title, description, canonical, og_type='article'):
     <meta property="og:title" content="{e(title)}">
     <meta property="og:description" content="{e(description)}">
     <meta property="og:url" content="{canonical}">
+    <meta property="og:site_name" content="{BRAND}">
     <meta property="og:type" content="{og_type}">
     <meta property="og:image" content="{SITE}og-daily.png">
     <meta property="og:image:type" content="image/png">
@@ -116,6 +117,7 @@ def head(title, description, canonical, og_type='article'):
     <meta property="og:image:alt" content="Out of every 100 people, how many use the internet? A guess bar set to 55.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{SITE}og-daily.png">
+    <meta name="twitter:image:alt" content="Out of every 100 people, how many use the internet? A guess bar set to 55.">
     <meta name="twitter:title" content="{e(title)}">
     <meta name="twitter:description" content="{e(description)}">
 {POSTHOG}
@@ -229,6 +231,14 @@ def index_page(questions):
     title = f'The world in 100: {len(questions)} questions with real answers · {BRAND}'
     desc = ('Out of every 100 people, how many use the internet, live on less than $3 a day, '
             'or are over 65? Guess first, then see the answer from the World Bank and Our World in Data.')
+    ld = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': BRAND, 'item': SITE},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Questions', 'item': url},
+        ],
+    }
     groups = {}
     for q in questions:
         groups.setdefault(q['topic'], []).append(q)
@@ -262,6 +272,7 @@ def index_page(questions):
 {body}
         </main>
     </div>
+    <script type="application/ld+json">{json.dumps(ld)}</script>
 </body>
 </html>
 '''
